@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coupa Platform Mastery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            animation: slideIn 0.6s ease-out;
+            background: white;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Title Slide */
+        .slide-title {
+            background: linear-gradient(135deg, #0066cc 0%, #004999 100%);
+            color: white;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .slide-title h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-title .subtitle {
+            font-size: 1.8em;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out;
+            margin-bottom: 40px;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 50px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 20px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .badge:nth-child(2) { animation-delay: 0.3s; }
+        .badge:nth-child(3) { animation-delay: 0.6s; }
+
+        /* Content Slide */
+        .slide-content {
+            padding: 80px;
+            background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+        }
+
+        .slide-content h2 {
+            font-size: 3em;
+            color: #0066cc;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+        }
+
+        .slide-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #0066cc, #00ccff);
+            border-radius: 2px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            border-left: 5px solid #0066cc;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #0066cc;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            font-size: 1.8em;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 8px 0;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00cc66;
+            font-weight: bold;
+        }
+
+        /* Architecture Slide */
+        .architecture-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            padding: 50px;
+        }
+
+        .arch-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .arch-box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(0,102,204,0.3);
+        }
+
+        .arch-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .arch-box h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .arrow {
+            font-size: 3em;
+            color: #0066cc;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        /* Timeline Slide */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            flex: 1;
+            margin: 0 30px;
+            position: relative;
+        }
+
+        .timeline-content h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .timeline-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #0066cc;
+            opacity: 0.3;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Stats Slide */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #0066cc, #00ccff);
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            color: white;
+            animation: fadeInUp 0.8s ease-out;
+            box-shadow: 0 15px 40px rgba(0,102,204,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-15px);
+        }
+
+        .stat-number {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(0,102,204,0.9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: #004999;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            z-index: 1000;
+        }
+
+        /* Full width content */
+        .full-content {
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #00ccff 0%, #0066cc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active slide-title">
+            <h1>🚀 Coupa Platform Mastery</h1>
+            <div class="subtitle">A Developer's Journey Through Enterprise Procurement</div>
+            <div class="badge-container">
+                <div class="badge">
+                    <div style="font-size: 2em;">🎓</div>
+                    <div>Core Implementation</div>
+                </div>
+                <div class="badge">
+                    <div style="font-size: 2em;">📊</div>
+                    <div>Sourcing Solutions</div>
+                </div>
+                <div class="badge">
+                    <div style="font-size: 2em;">💼</div>
+                    <div>Procure-to-Invoice</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Journey Overview -->
+        <div class="slide slide-content">
+            <div class="full-content">
+                <h2>📚 My Certification Journey</h2>
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><span class="card-icon">✅</span>Completed Certifications</h3>
+                        <ul>
+                            <li>Core Implementation Specialist</li>
+                            <li>Procure-to-Invoice System Admin</li>
+                            <li>Sourcing Solutions Architecture</li>
+                            <li>Technical Architecture Principles</li>
+                            <li>Supply Chain Democratization</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🎯</span>Key Learning Outcomes</h3>
+                        <ul>
+                            <li>Platform configuration & customization</li>
+                            <li>Integration architecture patterns</li>
+                            <li>End-to-end procurement workflows</li>
+                            <li>Best practices & implementation</li>
+                            <li>Developer productivity tools</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">💡</span>Why This Matters</h3>
+                        <ul>
+                            <li>Cloud-based spend management</li>
+                            <li>Enterprise-grade SaaS platform</li>
+                            <li>API-first architecture</li>
+                            <li>Multi-tenant scalability</li>
+                            <li>Industry-leading procurement</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🛠️</span>Technical Skills Gained</h3>
+                        <ul>
+                            <li>RESTful API integration</li>
+                            <li>Data migration strategies</li>
+                            <li>Webhook configuration</li>
+                            <li>CSV/bulk data processing</li>
+                            <li>Platform troubleshooting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Platform Architecture -->
+        <div class="slide slide-content">
+            <h2>🏗️ Coupa Platform Architecture</h2>
+            <div class="architecture-container">
+                <div class="arch-box">
+                    <div class="arch-icon">📝</div>
+                    <h3>Requisition</h3>
+                    <p>Request Management</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="arch-box">
+                    <div class="arch-icon">🛒</div>
+                    <h3>Procurement</h3>
+                    <p>Purchase Orders</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="arch-box">
+                    <div class="arch-icon">📦</div>
+                    <h3>Receipt</h3>
+                    <p>Goods Receiving</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="arch-box">
+                    <div class="arch-icon">💰</div>
+                    <h3>Invoice</h3>
+                    <p>Payment Processing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Key Modules -->
+        <div class="slide slide-content">
+            <div class="full-content">
+                <h2>⚙️ Core Platform Modules</h2>
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><span class="card-icon">🎯</span>Sourcing</h3>
+                        <ul>
+                            <li>RFx (RFI, RFP, RFQ) management</li>
+                            <li>Supplier collaboration portal</li>
+                            <li>Event creation & evaluation</li>
+                            <li>Contract lifecycle management</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🛍️</span>Procurement</h3>
+                        <ul>
+                            <li>Catalog management & punchout</li>
+                            <li>Requisition workflows</li>
+                            <li>Approval routing & policies</li>
+                            <li>Budget & spend controls</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">📄</span>Invoicing</h3>
+                        <ul>
+                            <li>3-way matching automation</li>
+                            <li>Exception handling</li>
+                            <li>Payment processing</li>
+                            <li>Supplier portal for submission</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">📊</span>Analytics</h3>
+                        <ul>
+                            <li>Real-time spend visibility</li>
+                            <li>Supplier performance metrics</li>
+                            <li>Compliance reporting</li>
+                            <li>Custom dashboards</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Developer Integration -->
+        <div class="slide slide-content">
+            <div class="full-content">
+                <h2>🔌 Integration & API Architecture</h2>
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><span class="card-icon">🔗</span>RESTful APIs</h3>
+                        <ul>
+                            <li>OAuth 2.0 authentication</li>
+                            <li>JSON request/response format</li>
+                            <li>Rate limiting & throttling</li>
+                            <li>Comprehensive API documentation</li>
+                            <li>Sandbox environment for testing</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">📡</span>Webhooks</h3>
+                        <ul>
+                            <li>Real-time event notifications</li>
+                            <li>Custom event subscriptions</li>
+                            <li>Retry logic & error handling</li>
+                            <li>Secure payload verification</li>
+                            <li>Event-driven architecture</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">📂</span>File-Based Integration</h3>
+                        <ul>
+                            <li>CSV bulk data import/export</li>
+                            <li>SFTP connectivity</li>
+                            <li>Scheduled batch processing</li>
+                            <li>Data validation & error logs</li>
+                            <li>Template-based mapping</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🔐</span>Security & Compliance</h3>
+                        <ul>
+                            <li>Enterprise SSO integration</li>
+                            <li>Role-based access control (RBAC)</li>
+                            <li>Data encryption in transit & rest</li>
+                            <li>SOC 2 Type II certified</li>
+                            <li>GDPR & compliance ready</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Implementation Journey -->
+        <div class="slide slide-content">
+            <h2>🗺️ Implementation Roadmap</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">01</div>
+                    <div class="timeline-content">
+                        <h3>Discovery & Planning</h3>
+                        <p>Understand business requirements, map existing processes, define integration points, and establish project scope.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">02</div>
+                    <div class="timeline-content">
+                        <h3>Configuration & Setup</h3>
+                        <p>Configure platform settings, set up user roles, establish approval workflows, and customize catalogs.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">03</div>
+                    <div class="timeline-content">
+                        <h3>Integration Development</h3>
+                        <p>Build API connections, develop custom integrations, implement data migration scripts, and configure webhooks.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">04</div>
+                    <div class="timeline-content">
+                        <h3>Testing & Validation</h3>
+                        <p>Conduct UAT, perform integration testing, validate workflows, and ensure data accuracy.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">05</div>
+                    <div class="timeline-content">
+                        <h3>Go-Live & Support</h3>
+                        <p>Deploy to production, provide user training, monitor performance, and offer ongoing support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Best Practices -->
+        <div class="slide slide-content">
+            <div class="full-content">
+                <h2>✨ Developer Best Practices</h2>
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><span class="card-icon">🎨</span>Configuration First</h3>
+                        <ul>
+                            <li>Use platform features before coding</li>
+                            <li>Leverage built-in workflows</li>
+                            <li>Avoid over-customization</li>
+                            <li>Maintain upgrade compatibility</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🔄</span>Integration Patterns</h3>
+                        <ul>
+                            <li>Use webhooks for real-time events</li>
+                            <li>Implement proper error handling</li>
+                            <li>Design for idempotency</li>
+                            <li>Monitor API rate limits</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">📋</span>Data Management</h3>
+                        <ul>
+                            <li>Validate data before import</li>
+                            <li>Use bulk operations efficiently</li>
+                            <li>Maintain data integrity</li>
+                            <li>Plan for data migration</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🧪</span>Testing Strategy</h3>
+                        <ul>
+                            <li>Use sandbox for development</li>
+                            <li>Automate integration tests</li>
+                            <li>Test edge cases thoroughly</li>
+                            <li>Document test scenarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Stats -->
+        <div class="slide slide-content">
+            <h2 style="text-align: center;">📈 My Learning Impact</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Certifications<br>Completed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Hours of<br>Learning</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Hands-on<br>Experience</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Next Steps -->
+        <div class="slide slide-content">
+            <div class="full-content">
+                <h2>🚀 How We Can Leverage This</h2>
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><span class="card-icon">💼</span>For Current Projects</h3>
+                        <ul>
+                            <li>Streamline procurement processes</li>
+                            <li>Automate invoice processing</li>
+                            <li>Integrate with existing ERP</li>
+                            <li>Improve spend visibility</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🎓</span>Knowledge Sharing</h3>
+                        <ul>
+                            <li>Internal training sessions</li>
+                            <li>Technical documentation</li>
+                            <li>Integration playbooks</li>
+                            <li>Best practices guide</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">🔧</span>Technical Enablement</h3>
+                        <ul>
+                            <li>Set up development sandbox</li>
+                            <li>Create reusable integration templates</li>
+                            <li>Build monitoring dashboards</li>
+                            <li>Establish CI/CD pipelines</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><span class="card-icon">📊</span>Future Opportunities</h3>
+                        <ul>
+                            <li>Supplier onboarding automation</li>
+                            <li>Advanced analytics integration</li>
+                            <li>Mobile app development</li>
+                            <li>AI/ML-driven insights</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Thank You -->
+        <div class="slide slide-title">
+            <h1>Thank You! 🎉</h1>
+            <div class="subtitle">Let's Transform Our Procurement Together</div>
+            <div style="margin-top: 60px; font-size: 1.5em; opacity: 0.9;">
+                <p>Questions & Discussion</p>
+            </div>
+            <div style="margin-top: 40px; font-size: 1.2em; opacity: 0.8;">
+                <p>📧 Ready to dive deeper into any specific area</p>
+                <p>🤝 Let's collaborate on implementation</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+    </script>
+</body>
+</html>
